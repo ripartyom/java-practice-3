@@ -6,30 +6,32 @@ import java.util.List;
 import java.util.Map;
 
 public class Task3_3 {
-    public static List<String> topWords(String text, int n) {
-        String[] words = text.toLowerCase().split("\\W+");
+    public static void main(String[] args) {
+        String text = "java is great java is powerful python is great too but java is java";
+        int n = 3;
+        String[] words = text.split(" ");
+        Map<String, Integer> popular = new HashMap();
 
-        Map<String, Integer> map = new HashMap<>();
-
-        for (String word : words) {
-            if (!word.isEmpty()) {
-                map.put(word, map.getOrDefault(word, 0) + 1);
+        for(String word : words) {
+            if (popular.containsKey(word)) {
+                popular.put(word, (Integer)popular.get(word) + 1);
+            } else {
+                popular.put(word, 1);
             }
         }
 
-        List<String> result = new ArrayList<>(map.keySet());
+        List<String> result = new ArrayList(popular.keySet());
 
-        result.sort((a, b) -> map.get(b) - map.get(a));
+        for(int i = 0; i < result.size(); ++i) {
+            for(int j = i + 1; j < result.size(); ++j) {
+                if ((Integer)popular.get(result.get(j)) > (Integer)popular.get(result.get(i))) {
+                    String temp = (String)result.get(i);
+                    result.set(i, (String)result.get(j));
+                    result.set(j, temp);
+                }
+            }
+        }
 
-        return result.subList(0, Math.min(n, result.size()));
-    }
-
-    public static void main(String[] args) {
-        String text = "java is great java is powerful " +
-                "python is great too but java is java";
-
-        int n = 3;
-
-        System.out.println(topWords(text, n));
+        System.out.println(result.subList(0, n));
     }
 }
